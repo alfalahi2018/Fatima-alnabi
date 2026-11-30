@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورقة ألعاب</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fffaf5;color:#4a3b6b;padding:10px}
+h1{text-align:center;font-size:clamp(34px,7vw,60px);margin:6px;background:linear-gradient(90deg,#ff8fb8,#a58bf0,#5fc9c0);-webkit-background-clip:text;color:transparent}
+.w{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1100px;margin:auto}
+.cd{border:4px solid;border-radius:22px;padding:12px;text-align:center;background:#fff}
+.cd h2{margin:0 auto 6px;display:inline-block;padding:4px 22px;border-radius:14px;font-size:22px}
+.p{border-color:#f7b6d2}.p h2{background:#fbd3e4}.g{border-color:#b5dcc3}.g h2{background:#c9ebd5}.v{border-color:#cbb8ee}.v h2{background:#dccff6}.b{border-color:#a9cbee}.b h2{background:#c8def5}.o{border-color:#f5c39a}.o h2{background:#fbd8bb}.y{border-color:#e6dd8a;grid-column:1/-1}.y h2{background:#f6f0b5}
+.gr{display:grid;direction:ltr;gap:3px;margin:8px auto;width:fit-content}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:6px 14px;background:#e9defb;color:#4a3b6b;font-weight:700}
+.msg{min-height:24px;font-weight:700}
+.xo{grid-template-columns:repeat(3,70px)}.xo button{height:70px;font-size:40px;background:#fde3ee;border:3px solid #9fd8c4}
+.mz{grid-template-columns:repeat(9,32px);gap:0}.mz div{width:32px;height:32px;font-size:22px;display:flex;align-items:center;justify-content:center;border:0 solid #7a62c9}
+.ws{grid-template-columns:repeat(8,36px);gap:2px}.ws div{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:#f4efff;border-radius:8px;font-size:20px;font-weight:700;cursor:pointer;user-select:none}
+.ws .st{background:#ffd54f}.ws .fd{background:#8fe3a8}
+#wl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#wl span{background:#fff3c9;border-radius:10px;padding:3px 10px;font-weight:700}#wl .ok{text-decoration:line-through;background:#bff0cc}
+.sd{grid-template-columns:repeat(4,52px)}.sd button{width:52px;height:52px;font-size:28px;background:#fdf1f6;border:2px solid #4a3b6b;padding:0}
+.sd .fx{background:#c9ebd5;cursor:default}.sd .bad{background:#ff9aa8}
+.bg{grid-template-columns:repeat(3,90px)}.bg button{height:90px;font-size:44px;position:relative;padding:0}
+.bg .mk::after{content:'✔';position:absolute;top:2px;left:6px;font-size:26px;color:#2e9e4f}
+#pal{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}#pal i{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #aaa;cursor:pointer}#pal i.on{box-shadow:0 0 0 3px #4a3b6b}
+.sv{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.sv svg{width:130px;height:130px;background:#fff;border:2px dashed #ccc;border-radius:12px}.sv svg *{fill:#fff;stroke:#555;stroke-width:2;cursor:pointer}
+.c{font-size:12px;text-align:center;margin:12px}
+</style></head><body>
+<h1>ورقة ألعاب</h1>
+<div class="w">
+<div class="cd p"><h2>لعبة X O</h2><p>العبا بالتناوب: X ثم O. من يكوّن ثلاثة في صف يفوز!</p><div class="gr xo" id="xo"></div><div class="msg" id="xm"></div><button onclick="xoR()">🔄 من جديد</button></div>
+<div class="cd g"><h2>المتاهة</h2><p>ساعد الأرنب ليصل إلى الجزرة (الأسهم أو الأزرار)</p><div class="gr mz" id="mz"></div><div class="msg" id="mm"></div>
+<button onclick="mv(-1,0)">⬆️</button> <button onclick="mv(0,-1)">⬅️</button> <button onclick="mv(0,1)">➡️</button> <button onclick="mv(1,0)">⬇️</button> <button onclick="mzN()">🔄 متاهة جديدة</button></div>
+<div class="cd v"><h2>البحث عن الكلمات</h2><p>اضغط على أول حرف ثم آخر حرف من الكلمة</p><div id="wl"></div><div class="gr ws" id="ws"></div><div class="msg" id="wm"></div><button onclick="wsN()">🔄 من جديد</button></div>
+<div class="cd b"><h2>السودوكو</h2><p>املأ المربعات بالأرقام من ١ إلى ٤ (اضغط على المربع). لا تكرار في الصف والعمود والمربع الصغير.</p><div class="gr sd" id="sd"></div><div class="msg" id="sm"></div><button onclick="sdC()">✅ تحقق</button> <button onclick="sdR()">🔄 مسح</button></div>
+<div class="cd o"><h2>البنغو</h2><p>ضع علامة ✔ على الصورة عندما تظهر</p><div class="gr bg" id="bg"></div><div class="msg" id="bm">اضغط «اسحب» لتظهر صورة</div><button onclick="bgD()">🎲 اسحب صورة</button> <button onclick="bgR()">🔄 من جديد</button></div>
+<div class="cd y"><h2>التلوين</h2><p>اختر لوناً ثم اضغط على الرسمة لتلوينها 🎨</p><div id="pal"></div><div class="sv" id="sv"></div></div>
+</div>
+<p class="c">Created by T.Badria Alfalahi 🌸</p>
+<script>
+const $=i=>document.getElementById(i);
+// XO
+let xb,xt,xd;function xoR(){xb=Array(9).fill('');xt='X';xd=0;$('xm').textContent='دور X';draw()}
+function draw(){$('xo').innerHTML='';xb.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.style.color=v=='X'?'#e0449a':'#2cb8b0';b.onclick=()=>{if(xd||xb[i])return;xb[i]=xt;const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];if(W.some(w=>w.every(k=>xb[k]==xt))){xd=1;draw();$('xm').textContent='🎉 فاز '+xt+'!';return}if(xb.every(x=>x)){xd=1;draw();$('xm').textContent='تعادل 🤝';return}xt=xt=='X'?'O':'X';draw();$('xm').textContent='دور '+xt};$('xo').appendChild(b)})}
+// Maze
+const N=9;let mc,pr,pc;
+function mzN(){mc=Array.from({length:N},()=>Array.from({length:N},()=>({t:1,r:1,b:1,l:1,v:0})));const st=[[0,0]];mc[0][0].v=1;const D=[[-1,0,'t','b'],[0,1,'r','l'],[1,0,'b','t'],[0,-1,'l','r']];
+while(st.length){const[r,c]=st[st.length-1];const nb=D.filter(([a,b])=>mc[r+a]&&mc[r+a][c+b]&&!mc[r+a][c+b].v);if(!nb.length){st.pop();continue}const[a,b,w1,w2]=nb[Math.floor(Math.random()*nb.length)];mc[r][c][w1]=0;mc[r+a][c+b][w2]=0;mc[r+a][c+b].v=1;st.push([r+a,c+b])}
+pr=0;pc=0;$('mm').textContent='';mzD()}
+function mzD(){const m=$('mz');m.innerHTML='';for(let r=0;r<N;r++)for(let c=0;c<N;c++){const d=document.createElement('div'),x=mc[r][c];d.style.borderWidth=`${x.t*3}px ${x.r*3}px ${x.b*3}px ${x.l*3}px`;d.textContent=r==pr&&c==pc?'🐰':(r==N-1&&c==N-1?'🥕':'');m.appendChild(d)}}
+function mv(dr,dc){const x=mc[pr][pc];if(dr==-1&&x.t||dr==1&&x.b||dc==1&&x.r||dc==-1&&x.l)return;pr+=dr;pc+=dc;mzD();if(pr==N-1&&pc==N-1)$('mm').textContent='🎉 أحسنت! وصل الأرنب إلى الجزرة'}
+document.addEventListener('keydown',e=>{const k={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(k){e.preventDefault();mv(...k)}});
+// Word search
+const WD=[['قمر',0,7,0,-1,'🌙'],['نجمة',2,7,0,-1,'⭐'],['شمس',4,7,0,-1,'☀️'],['وردة',0,0,1,0,'🌸'],['كتاب',6,6,0,-1,'📖'],['قطة',3,1,1,0,'🐱']];
+let wg,wsel,wf;
+function wsN(){wg=Array.from({length:8},()=>Array.from({length:8},()=>'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'[Math.floor(Math.random()*28)]));WD.forEach(([w,r,c,dr,dc])=>[...w].forEach((ch,i)=>wg[r+dr*i][c+dc*i]=ch));wsel=null;wf=[];$('wm').textContent='';wsD()}
+function wsD(){$('wl').innerHTML=WD.map(w=>`<span class="${wf.includes(w[0])?'ok':''}">${w[5]} ${w[0]}</span>`).join('');const g=$('ws');g.innerHTML='';
+wg.forEach((row,r)=>row.forEach((ch,c)=>{const d=document.createElement('div');d.textContent=ch;if(wsel&&wsel[0]==r&&wsel[1]==c)d.className='st';if(wfc&&wfc.has(r+','+c))d.className='fd';d.onclick=()=>wsC(r,c);g.appendChild(d)}))}
+let wfc=new Set();
+function wsC(r,c){if(!wsel){wsel=[r,c];return wsD()}const[r0,c0]=wsel;wsel=null;const dr=r-r0,dc=c-c0;if(dr&&dc&&Math.abs(dr)!=Math.abs(dc)||!dr&&!dc)return wsD();const n=Math.max(Math.abs(dr),Math.abs(dc)),sr=Math.sign(dr),sc=Math.sign(dc);let s='',cells=[];for(let i=0;i<=n;i++){s+=wg[r0+sr*i][c0+sc*i];cells.push((r0+sr*i)+','+(c0+sc*i))}
+const w=WD.find(x=>!wf.includes(x[0])&&(x[0]==s||x[0]==[...s].reverse().join('')));if(w){wf.push(w[0]);cells.forEach(k=>wfc.add(k));$('wm').textContent=wf.length==WD.length?'🎉 رائع! وجدتِ كل الكلمات':'✅ أحسنت! وجدتَ «'+w[0]+'»'}else $('wm').textContent='حاول مرة أخرى 💪';wsD()}
+const wsN0=wsN;wsN=()=>{wfc=new Set();wsN0()};
+// Sudoku
+const SS=[[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]],CL=['0,1','0,3','1,0','1,2','2,1','2,3','3,0','3,2'],AR=['','١','٢','٣','٤'];let sv;
+function sdR(){sv=SS.map((r,i)=>r.map((v,j)=>CL.includes(i+','+j)?v:0));$('sm').textContent='';sdD()}
+function sdD(bad=[]){const g=$('sd');g.innerHTML='';sv.forEach((r,i)=>r.forEach((v,j)=>{const b=document.createElement('button'),fx=CL.includes(i+','+j);b.textContent=AR[v];b.className=(fx?'fx':'')+(bad.includes(i+','+j)?' bad':'');if(!fx)b.onclick=()=>{sv[i][j]=(sv[i][j]+1)%5;sdD()};b.style.borderRightWidth=j==2?'5px':'2px';b.style.borderBottomWidth=i==1?'5px':'2px';g.appendChild(b)}))}
+function sdC(){const bad=[];let full=1;sv.forEach((r,i)=>r.forEach((v,j)=>{if(!v)full=0;else if(v!=SS[i][j])bad.push(i+','+j)}));sdD(bad);$('sm').textContent=bad.length?'❌ هناك خطأ، حاول مرة أخرى':full?'🎉 ممتاز! الحل صحيح':'✔ ما كتبته صحيح حتى الآن، أكمل!'}
+// Bingo
+const BI=[['🍓','فراولة'],['🐱','قطة'],['🌸','زهرة'],['🌙','قمر'],['⭐','نجمة'],['☁️','سحابة'],['🌈','قوس قزح'],['🍦','آيس كريم'],['❤️','قلب']];let bm,bc;
+function bgR(){bm=Array(9).fill(0);bc=[];$('bm').textContent='اضغط «اسحب» لتظهر صورة';bgD2()}
+function bgD2(){const g=$('bg');g.innerHTML='';BI.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.className=bm[i]?'mk':'';b.style.background=['#fbd3e4','#c9ebd5','#e6d8f8'][i%3];b.onclick=()=>{bm[i]^=1;bgD2();if(bm.every(x=>x))$('bm').textContent='🎉 بنغو! أكملتِ كل الصور'};g.appendChild(b)})}
+function bgD(){const left=BI.map((_,i)=>i).filter(i=>!bc.includes(i));if(!left.length){$('bm').textContent='ظهرت كل الصور!';return}const i=left[Math.floor(Math.random()*left.length)];bc.push(i);$('bm').textContent='ظهرت: '+BI[i][0]+' '+BI[i][1]}
+// Coloring
+const CO=['#ff6fa5','#ffb347','#ffe14d','#7ed957','#4fc3f7','#9b7ee8','#8d5524','#ffffff'];let cc=CO[0];
+$('pal').innerHTML=CO.map((c,i)=>`<i style="background:${c}" class="${i?'':'on'}" onclick="cc='${c}';document.querySelectorAll('#pal i').forEach(e=>e.classList.remove('on'));this.classList.add('on')"></i>`).join('');
+const SV=['<path d="M60 10A40 40 0 1 0 90 65A32 32 0 1 1 60 10Z"/>','<polygon points="50,8 61,38 93,38 67,57 77,90 50,70 23,90 33,57 7,38 39,38"/>','<path d="M50 88C10 55 8 25 30 20C42 17 50 28 50 34C50 28 58 17 70 20C92 25 90 55 50 88Z"/>','<path d="M25 75A18 18 0 0 1 28 40A24 24 0 0 1 72 35A20 20 0 0 1 78 75Z"/>','<circle cx="50" cy="22" r="14"/><circle cx="78" cy="42" r="14"/><circle cx="68" cy="74" r="14"/><circle cx="32" cy="74" r="14"/><circle cx="22" cy="42" r="14"/><circle cx="50" cy="50" r="12"/>','<path d="M50 8C70 25 70 60 62 78L38 78C30 60 30 25 50 8Z"/><circle cx="50" cy="40" r="8"/><path d="M38 62L22 82L38 78Z"/><path d="M62 62L78 82L62 78Z"/><path d="M44 80L50 96L56 80Z"/>'];
+$('sv').innerHTML=SV.map(s=>`<svg viewBox="0 0 100 100">${s}</svg>`).join('');
+$('sv').addEventListener('click',e=>{if(e.target.tagName!='svg')e.target.style.fill=cc});
+xoR();mzN();wsN();sdR();bgR();
+</script></body></html>
